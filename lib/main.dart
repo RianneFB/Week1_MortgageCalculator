@@ -1,3 +1,4 @@
+import 'package:mortgage_calculator/screens/home_screen.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -7,85 +8,31 @@ void main() {
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
+  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Mortgage Calculator',
+      title: 'Flutter Demo',
+      debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.brown),
-        scaffoldBackgroundColor: const Color(0xFFF5E4D1),
-        useMaterial3: true,
+        // This is the theme of your application.
+        //
+        // TRY THIS: Try running your application with "flutter run". You'll see
+        // the application has a purple toolbar. Then, without quitting the app,
+        // try changing the seedColor in the colorScheme below to Colors.green
+        // and then invoke "hot reload" (save your changes or press the "hot
+        // reload" button in a Flutter-supported IDE, or press "r" if you used
+        // the command line to start the app).
+        //
+        // Notice that the counter didn't reset back to zero; the application
+        // state is not lost during the reload. To reset the state, use hot
+        // restart instead.
+        //
+        // This works for code too, not just values: Most code changes can be
+        // tested with just a hot reload.
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: const MyHomePage(title: 'Mortgage Calculator'),
-    );
-  }
-}
-
-class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key, required this.title});
-
-  final String title;
-
-  @override
-  State<MyHomePage> createState() => _MyHomePageState();
-}
-
-class _MyHomePageState extends State<MyHomePage> {
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: const Color(0xFFF5E4D1),
-        title: Text(
-          widget.title,
-          style: const TextStyle(color: Colors.brown),
-        ),
-        centerTitle: true,
-      ),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: const <Widget>[
-            Text(
-              'Your Loan Estimates',
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-                color: Colors.brown,
-              ),
-            ),
-            SizedBox(height: 20),
-            Text(
-              'Total Monthly Payment',
-              style: TextStyle(color: Colors.brown),
-            ),
-            SizedBox(height: 10),
-            Text(
-              '— — — — —',
-              style: TextStyle(
-                fontSize: 28,
-                fontWeight: FontWeight.bold,
-                color: Colors.brown,
-              ),
-            ),
-            SizedBox(height: 30),
-            Text('Total principal', style: TextStyle(color: Colors.brown)),
-            Text('Total interest payments',
-                style: TextStyle(color: Colors.brown)),
-            Text('Total loan payments', style: TextStyle(color: Colors.brown)),
-            Text('Monthly mortgage payment',
-                style: TextStyle(color: Colors.brown)),
-            SizedBox(height: 30),
-            Text(
-              'Show amortization schedule',
-              style: TextStyle(
-                fontWeight: FontWeight.bold,
-                color: Colors.brown,
-              ),
-            ),
-          ],
-        ),
-      ),
+      home: HomeScreen(),
     );
   }
 }
